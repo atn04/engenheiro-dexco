@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema de Manutenção</title>
+
+<style>
+
+/* ESTILO GERAL */
+
+body{
+font-family:'Segoe UI',sans-serif;
+margin:0;
+background:#0f172a;
+color:white;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+position:relative;
+display:flex;
+align-items:center;
+padding-left:120px;
+overflow:hidden;
+}
+
+.bg{
+position:absolute;
+width:100%;
+height:100%;
+object-fit:cover;
+top:0;
+left:0;
+z-index:-2;
+filter:brightness(40%);
+}
+
+.hero-text h1{
+font-size:80px;
+color:#d4a600;
+margin:0;
+}
+
+.hero-text h2{
+font-size:40px;
+color:#cbd5e1;
+}
+
+.hero-text p{
+max-width:450px;
+margin:25px 0;
+color:#94a3b8;
+}
+
+.hero button{
+padding:16px 35px;
+font-size:18px;
+background:#d4a600;
+border:none;
+cursor:pointer;
+border-radius:40px;
+font-weight:bold;
+}
+
+/* SISTEMA */
+
+.topo{
+background:#020617;
+padding:18px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+nav{
+background:#020617;
+padding:15px 40px;
+border-top:1px solid #1e293b;
+}
+
+nav button{
+margin-right:10px;
+padding:10px 18px;
+border:none;
+border-radius:20px;
+background:#1e293b;
+color:white;
+cursor:pointer;
+}
+
+section{
+padding:40px;
+}
+
+/* INPUTS */
+
+input,textarea{
+display:block;
+margin:12px 0;
+padding:12px;
+width:320px;
+border-radius:12px;
+border:none;
+background:#1e293b;
+color:white;
+}
+
+button{
+padding:12px 20px;
+border:none;
+border-radius:25px;
+background:#d4a600;
+color:black;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* ESCONDER */
+
+.hidden{
+display:none;
+}
+
+/* FOOTER GRANDE */
+
+.footer{
+background:#020617;
+margin-top:80px;
+padding:60px 20px;
+text-align:center;
+font-size:20px;
+color:#cbd5e1;
+border-top:2px solid #d4a600;
+}
+
+.footer span{
+color:#d4a600;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- TELA INICIAL -->
+<header class="hero">
+
+<img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc" class="bg">
+
+<div class="hero-text">
+
+<h2>Simple & Modern</h2>
+<h1>Maintenance System</h1>
+
+<p>
+Sistema moderno de gestão de manutenção industrial
+</p>
+
+<button onclick="entrarSistema()">ENTRAR NO SISTEMA</button>
+
+</div>
+
+</header>
+
+<!-- SISTEMA -->
+
+<div id="sistema" class="hidden">
+
+<header class="topo">
+<h1>Sistema de Gestão de Manutenção</h1>
+<button onclick="verNotificacoes()">🔔 Notificações</button>
+</header>
+
+<nav>
+<button onclick="mostrar('os')">Ordens de Serviço</button>
+<button onclick="mostrar('equipamentos')">Equipamentos</button>
+<button onclick="mostrar('indicadores')">Indicadores</button>
+</nav>
+
+<section id="os">
+
+<h2>Nova Ordem de Serviço</h2>
+
+<input id="titulo" placeholder="Título da OS">
+<textarea id="diagnostico" placeholder="Diagnóstico da falha"></textarea>
+<input id="tempo" placeholder="Tempo de execução (h)">
+<input id="pecas" placeholder="Peças utilizadas">
+<input type="file" id="foto">
+
+<button onclick="criarOS()">Criar OS</button>
+
+<h2>Ordens de Serviço</h2>
+
+<div id="listaOS"></div>
+
+</section>
+
+<section id="equipamentos" class="hidden">
+
+<h2>Cadastrar Equipamento</h2>
+
+<input id="equipNome" placeholder="Nome do equipamento">
+<button onclick="addEquipamento()">Cadastrar</button>
+
+<h2>Lista de Equipamentos</h2>
+
+<div id="listaEquip"></div>
+
+</section>
+
+<section id="indicadores" class="hidden">
+
+<h2>Indicadores</h2>
+
+<p>MTBF: <span id="mtbf">0</span></p>
+<p>MTTR: <span id="mttr">0</span></p>
+<p>Disponibilidade: <span id="disp">0</span>%</p>
+
+<button onclick="calcularIndicadores()">Calcular</button>
+
+</section>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+<span>© 2026 Dexco</span><br>
+Todos os direitos reservados.
+</footer>
+
+<script>
+
+function entrarSistema(){
+document.querySelector(".hero").style.display="none"
+document.getElementById("sistema").classList.remove("hidden")
+}
+
+function mostrar(sec){
+document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"))
+document.getElementById(sec).classList.remove("hidden")
+}
+
+function criarOS(){
+alert("OS criada (exemplo)")
+}
+
+function addEquipamento(){
+alert("Equipamento cadastrado")
+}
+
+function calcularIndicadores(){
+document.getElementById("mtbf").innerText="120h"
+document.getElementById("mttr").innerText="4h"
+document.getElementById("disp").innerText="96"
+}
+
+function verNotificacoes(){
+alert("Nenhuma nova notificação")
+}
+
+</script>
+
+</body>
+</html>
